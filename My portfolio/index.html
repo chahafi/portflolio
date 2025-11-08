@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://kit.fontawesome.com/9dd0d52aef.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <div id="header">
+    <div class="container">
+
+      <!-- 🔹 NAVIGATION BAR -->
+      <nav class="fade-in-top">
+        <img src="images/my logo sans backgound.png" alt="logo" class="logo fade-in-top">
+
+        <ul id="sidemenu" class="fade-in-top">
+          <li><a href="#header">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience-section">Experiences</a></li>
+        <li><a href="#projects-section">Projects</a></li>
+       <li><a href="#" id="blog-section">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+          <i class="fas fa-regular fa-circle-xmark" onclick="closemenu()"></i>
+        </ul>
+        <i class="fas fa-solid fa-bars" onclick="openmenu()"></i>
+      </nav>
+
+      <!-- 🔹 HEADER TEXT -->
+      <div class="header-text fade-in">
+        <p>Hi, I'm</p>
+        <h1>Yassmine CHAHAFI</h1>
+        <h1>Mechanical Engineer and MORE</h1>
+        <h2 class="tagline fade-in-delayed">
+          I <strong>design</strong>, I <strong>optimize</strong>, I <strong>create</strong>.
+        </h2>
+
+        <div class="buttons fade-in-delayed">
+          <a href="#" class="btn btn-primary">Get in Touch</a>
+          <button class="btn btn-outline" id="resumeBtn">Resume</button>
+        </div>
+      </div>
+
+      <!-- 🔹 MODAL -->
+      <div id="resumeModal" class="modal">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <p>Choose your preferred language to view my resume</p>
+          <div class="language-options">
+            <a href="images/CV_Englais_NEW_YASSMINE_CHAHAFI_PFE.pdf" target="_blank" class="lang-btn">
+              English<br><span>English</span>
+            </a>
+            <a href="images/CV_NEW_YASSMINE_CHAHAFI_PFE.pdf" target="_blank" class="lang-btn">
+              French<br><span>Français</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 🔹 JAVASCRIPT -->
+  <script>
+    // ===== Modal functionality =====
+    const modal = document.getElementById("resumeModal");
+    const btn = document.getElementById("resumeBtn");
+    const span = document.getElementsByClassName("close")[0];
+
+    btn.onclick = () => modal.style.display = "block";
+    span.onclick = () => modal.style.display = "none";
+    window.onclick = (e) => { if (e.target == modal) modal.style.display = "none"; };
+
+    // ===== Mobile menu open/close =====
+    function openmenu() {
+      document.getElementById("sidemenu").style.right = "0";
+    }
+    function closemenu() {
+      document.getElementById("sidemenu").style.right = "-200px";
+    }
+
+    // ===== Page load fade-in animation =====
+    window.addEventListener("load", () => {
+      document.body.classList.add("loaded");
+    });
+  </script>
+
+  <script>
+    /* ===== Active nav link on scroll (IntersectionObserver) ===== */
+    (function() {
+      const navLinks = document.querySelectorAll('nav ul li a');
+      const linkForId = {};
+
+      navLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          linkForId[href.slice(1)] = link;
+        }
+      });
+
+      const navHeight = parseInt(getComputedStyle(document.documentElement)
+                        .getPropertyValue('--nav-height')) || 64;
+
+      const observerOptions = {
+        root: null,
+        rootMargin: `-${navHeight + 10}px 0px -40% 0px`,
+        threshold: 0
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const id = entry.target.id;
+          const link = linkForId[id];
+          if (!link) return;
+
+          if (entry.isIntersecting) {
+            navLinks.forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+          }
+        });
+      }, observerOptions);
+
+      Object.keys(linkForId).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+
+      // Smooth scroll adjustment
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href || !href.startsWith('#')) return;
+          const target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          const y = target.getBoundingClientRect().top + window.pageYOffset - (navHeight + 8);
+          window.scrollTo({ top: y, behavior: 'smooth' });
+          navLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+          document.getElementById('sidemenu').style.right = "-200px";
+        });
+      });
+    })();
+
+    // ===== Navbar background transition (transparent → solid) =====
+    window.addEventListener("scroll", () => {
+      const nav = document.querySelector("nav");
+      if (window.scrollY > 50) {
+        nav.classList.add("scrolled");
+      } else {
+        nav.classList.remove("scrolled");
+      }
+    });
+  </script>
+
+
+ <!-----------------------ABOUT---------------------------------------------------->   
+<div id="about">
+  <div class="container">
+
+    <h1 class="sub-title">About Me</h1>
+
+    <div class="about-text">
+      <p>Hi, I’m Yassmine. My journey in engineering began with tiny robots; line followers and automated arms, that I built and programmed just for the thrill of seeing ideas come to life. That spark led me to specialize in Mechanical Engineering, the heart of innovation, where a sketch on paper can become a real, working creation.</p>
+
+      <p>But I’m not just about machines, I’m a storyteller at heart. With a background in literature and philosophy, I’ve learned to observe the world closely, ask thoughtful questions, and explore ideas from multiple perspectives. Writing and reading have taught me the power of narrative and creativity, and I often see engineering challenges as stories waiting to unfold each component, each design, a character in a larger plot. This blend of analytical precision and imaginative thinking lets me approach problems with curiosity and empathy, envision solutions beyond the obvious, and communicate complex ideas clearly.</p>
+
+      <p>Combining these two worlds mechanical precision and creative, critical thinking—has given me the vision and skills to turn concepts into reality, lead projects with purpose, and always ask: <br> <span class="highlight-bold">What if we could make it better?</span></p>
+    </div>
+
+    <!-- Tabs Section -->
+    <div class="tab-titles">
+      <p class="tab-links active-link" onclick="opentab('Academic Skills')">Academic Skills</p>
+      <p class="tab-links" onclick="opentab('Non-Academic Skills')">Non-Academic Skills</p>
+      <p class="tab-links" onclick="opentab('Education')">Education</p>
+    </div>
+
+    <!-- Academic Skills -->
+    <div class="tab-contents active-tab" id="Academic Skills">
+      <div class="skill-section">
+        <span class="skill-title">Design & Materials</span>
+        <div class="software-list">
+          <div class="software-item">SolidWorks</div>
+          <div class="software-item">CATIA</div>
+          <div class="software-item">AutoCAD</div>
+          <div class="software-item">Fusion 360</div>
+          <div class="software-item">CES Granta EDUPACK</div>
+        </div>
+      </div>
+
+      <div class="skill-section">
+        <span class="skill-title">Numerical Simulation</span>
+        <div class="software-list">
+          <div class="software-item">Abaqus</div>
+          <div class="software-item">ANSYS</div>
+          <div class="software-item">LS-Dyna</div>
+          <div class="software-item">ANSA</div>
+          <div class="software-item">OpenFoam</div>
+          <div class="software-item">MATLAB</div>
+        </div>
+      </div>
+
+      <div class="skill-section">
+        <span class="skill-title">Manufacturing & Management</span>
+        <div class="software-list">
+          <div class="software-item">Project Management</div>
+          <div class="software-item">Quality</div>
+          <div class="software-item">Maintenance</div>
+          <div class="software-item">Lean Management & Six Sigma</div>
+          <div class="software-item">Agile & Scrum</div>
+          <div class="software-item">Continuous Improvement</div>  
+          <div class="software-item">Logistics</div>
+        </div>
+      </div>
+
+      <div class="skill-section">
+        <span class="skill-title">Programming & Office Tools</span>
+        <div class="software-list">
+          <div class="software-item">Python</div>
+          <div class="software-item">C++</div>
+          <div class="software-item">SQL</div>
+          <div class="software-item">VBA</div>
+          <div class="software-item">LaTeX</div>
+          <div class="software-item">Office 365</div>
+          <div class="software-item">Google Workspace</div>
+          <div class="software-item">Adobe Suite</div>
+        </div>
+      </div>
+
+      <div class="skill-section">
+        <span class="skill-title">Automation & Robotics</span>
+        <div class="software-list">
+          <div class="software-item">Arduino</div>
+          <div class="software-item">Raspberry Pi</div>
+          <div class="software-item">PID Control</div>
+          <div class="software-item">Ladder Logic</div>
+          <div class="software-item">Grafcet</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Non-Academic Skills -->
+    <div class="tab-contents" id="Non-Academic Skills">
+      <div class="software-list">
+        <div class="software-item">Literature & Philosophy</div>
+        <div class="software-item">Music Composition</div>
+        <div class="software-item">Licensed Tennis Player – FRMT</div>
+        <div class="software-item">Photography</div>
+        <div class="software-item">Filmmaking</div>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="tab-contents" id="Education">
+      <ul>
+        <li><span>Mechanical Engineering Diploma:</span> National School of Applied Sciences</li>
+        <li><span>Baccalaureate Diploma in Physical Sciences:</span> Highly qualified high school</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<!-------------------------Experiences------------------------------------------------>
+<section id="experience-section">
+  <h1 class="section-title">Professional Experiences</h1>
+
+  <div class="timeline">
+    <!-------------------Internship 1: SAFRAN -------------------------------->
+    <div class="timeline-item left">
+      <div class="timeline-icon aerospace">
+        <i class="fa-solid fa-jet-fighter"></i>
+      </div>
+      <div class="exp-header">
+        <div class="exp-logo">
+          <img src="images/safran.png" alt="Safran logo" />
+        </div>
+        <div class="timeline-content">
+          <h1>Aeronautical Design Office Engineer</h1>
+          <h2>Safran Engineering Services</h2>
+          <h3>Optimization of the FAI (First Article Inspection) Process.</h3>
+          <div class="date"><i class="fa-solid fa-calendar"></i> July – August 2025</div>
+        </div>
+      </div>
+      <div class="skills">
+        <button class="skill-btn">FAI</button>
+        <button class="skill-btn">Optimization</button>
+        <button class="skill-btn">EHF/EHI</button>
+        <button class="skill-btn">Reliability</button>
+      </div>
+      <button class="see-more-btn" data-modal="modal1">See More</button>
+    </div>
+
+    <!-- Internship 2: SEGULA Battery Protection -->
+    <div class="timeline-item right">
+      <div class="timeline-icon automo">
+        <i class="fa-solid fa-car"></i>
+      </div>
+      <div class="exp-header">
+        <div class="exp-logo">
+          <img src="images/segula.png" alt="SEGULA logo" />
+        </div>
+        <div class="timeline-content">
+          <h1>Automotive Design Office Engineer</h1>
+          <h2>SEGULA Technologies</h2>
+          <h3>Design of a Protective Housing for EV Batteries under Side Crash.</h3>
+          <div class="date"><i class="fa-solid fa-calendar"></i> March – June 2025</div>
+        </div>
+      </div>
+      <div class="skills">
+        <button class="skill-btn">Structural Design</button>
+        <button class="skill-btn">Crash Analysis</button>
+        <button class="skill-btn">Material Selection</button>
+        <button class="skill-btn">3D Printing</button>
+      </div>
+      <button class="see-more-btn" data-modal="modal2">See More</button>
+    </div>
+
+    <!-- Internship 3: STELLANTIS Water Leakage -->
+    <div class="timeline-item left">
+      <div class="timeline-icon automo">
+        <i class="fa-solid fa-car"></i>
+      </div>
+      <div class="exp-header">
+        <div class="exp-logo">
+          <img src="images/Stellantis.png" alt="Stellantis logo" />
+        </div>
+        <div class="timeline-content">
+          <h1>Production Process & Quality Engineer</h1>
+          <h2>Stellantis</h2>
+          <h3>Analysis and Resolution of Water Leakage Defects on AMIs.</h3>
+          <div class="date"><i class="fa-solid fa-calendar"></i> July – August 2024</div>
+        </div>
+      </div>
+      <div class="skills">
+        <button class="skill-btn">Quality Control</button>
+        <button class="skill-btn">Ishikawa</button>
+        <button class="skill-btn">Lean Manufacturing</button>
+         <button class="skill-btn">Root Cause Analysis</button>
+      </div>
+      <button class="see-more-btn" data-modal="modal3">See More</button>
+    </div>
+
+    <!-- Internship 4: YAZAKI Sliding System -->
+    <div class="timeline-item right">
+      <div class="timeline-icon automo">
+        <i class="fa-solid fa-industry"></i>
+      </div>
+      <div class="exp-header">
+        <div class="exp-logo">
+          <img src="images/yazaki.png" alt="YAZAKI logo" />
+        </div>
+        <div class="timeline-content">
+          <h1>Product Design & Maintenance Engineer</h1>
+          <h2>YAZAKI</h2>
+          <h3>Design of a “Sliding System” to Optimize Production Time.</h3>
+          <div class="date"><i class="fa-solid fa-calendar"></i> July – August 2023</div>
+        </div>
+      </div>
+      <div class="skills">
+        <button class="skill-btn">Structural Design</button>
+        <button class="skill-btn">Process Optimization</button>
+        <button class="skill-btn">Maintenance Planning</button>
+      </div>
+      <button class="see-more-btn" data-modal="modal4">See More</button>
+    </div>
+  </div>
+</section>
+
+<!-- === MODALS === ---------------------------------->
+ <!-- ================= SAFRAN Modal ================= -->
+<div id="modal1" class="modal">
+  <div class="modal-content">
+    <!-- Close Button -->
+    <span class="close-btn">&times;</span>
+
+    <!-- Modal Heading -->
+    <h2>Safran Engineering Services – FAI Optimization</h2>
+
+    <!-- Introduction -->
+    <p>
+      During my internship, I contributed across four main activities within the Mechanical Engineering department:
+    </p>
+
+    <!-- Flat Pattern -->
+    <h3>Flat Pattern (Mise à plat)</h3>
+    <p>
+      Preparation of electrical harnesses by arranging wires and connectors according to a defined layout to ensure compliance, inspection, and control. I practiced this on <strong>CATIA V5</strong> using the EHF and EHI libraries.
+    </p>
+
+    <!-- Reliability -->
+    <h3>Reliability (Fiabilité)</h3>
+    <p>
+      Discovery of in-service reliability monitoring for SAFRAN AEROSPACE equipment and observation of the alert process managed by the product support engineer in cases of contractual non-compliance (MTBF/MTBUR) or significant reliability drops. I also learned about core activities such as <em>DOUBLONS, RSG, SPECHTEMIE</em>, and the <em>TOPASE</em> tool.
+    </p>
+
+    <!-- Part Master -->
+    <h3>Part Master</h3>
+    <p>
+      Introduction to a relational database management system, where I worked with the <strong>ERP M3</strong> platform.
+    </p>
+
+    <!-- FAI -->
+    <h3>FAI (First Article Inspection)</h3>
+    <p>
+      The core of my project: <strong>Optimization of the FAI Process</strong>. FAI ensures compliance with technical specifications and customer requirements before serial production. It validates manufacturers’ and suppliers’ mastery of requirements and allows early detection of deviations.
+      <br>
+      My contribution focused on:
+    </p>
+    <ul>
+      <li>Optimizing the process to ease new team integration and enhance reliability.</li>
+      <li>Developing documented procedures and global checklists for consistency.</li>
+      <li>Using the <strong>Agile PLM platform</strong> and inspection files for comprehensive documentation.</li>
+      <li>Applying this framework to international projects, including Safran UK.</li>
+    </ul>
+
+    <!-- Additional Information -->
+    <h3>Additional Information</h3>
+    <ul>
+      <li><strong>Tools:</strong> CATIA V5 (EHF/EHI), Excel VBA, Quality reports, SAP, Agile</li>
+      <li><strong>Department:</strong> Mechanical</li>
+    </ul>
+
+    <!-- Photos -->
+    <h3>Photos</h3>
+    <div class="modal-photo-grid">
+      <img src="images/safranME.jpg" alt="Photo 1" onclick="openLightbox(this.src)">
+      <img src="images/safranPPT.png" alt="Photo 2" onclick="openLightbox(this.src)">
+      <img src="images/safranREPORT.png" alt="Photo 3" onclick="openLightbox(this.src)">
+      <img src="images/mise aplat 2d.png" alt="Photo 4" onclick="openLightbox(this.src)">
+    </div>
+
+    <!-- Lightbox Overlay -->
+    <div id="lightbox" onclick="closeLightbox()">
+      <span class="close-lightbox">&times;</span>
+      <img id="lightbox-img" src="" alt="Fullscreen Image">
+    </div>
+  </div>
+</div>
+
+<!-- ================= JavaScript ================= -->
+<script>
+  function openLightbox(src) {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    lightboxImg.src = src;
+    lightbox.style.display = 'flex';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').style.display = 'none';
+  }
+</script>
+
+<!-- ================= SEGULA Modal ================= -->
+<div id="modal2" class="modal">
+  <div class="modal-content">
+    <!-- Close Button -->
+    <span class="close-btn">&times;</span>
+
+    <!-- Modal Heading -->
+    <h2>SEGULA Technologies – Battery Protection Design</h2>
+
+    <!-- Introduction -->
+    <p>
+      Developed a structural design for an electric vehicle battery protection
+      box using aluminum honeycomb materials. Conducted benchmarking and applied
+      the Ashby method for material selection to ensure performance and safety
+      under side impacts and vibrations.
+    </p>
+
+    <!-- Project Details (Portfolio-ready) -->
+    <h3>Alpha Part Redesign</h3>
+    <p>
+      Given the innovative nature of the project, we began with a thorough study of the existing design. The Alpha part was analyzed from its initial conception through crash test simulations, creating a reference database to objectively compare potential solutions.
+    </p>
+    <ul>
+      <li><strong>Material Replacement:</strong> Retaining the original geometry but using CFRP composite (Epoxy/HS carbon fiber). Improved energy absorption, but structural failure limited reliability.</li>
+      <li><strong>Honeycomb Sandwich Redesign:</strong> Full redesign with Epoxy/carbon fiber panels and aluminum core. Numerical crash tests showed no failure and greatly improved energy absorption.</li>
+      <li><strong>Conclusion:</strong> Honeycomb sandwich structure provides the optimal balance of performance, safety, and industrial feasibility.</li>
+    </ul>
+
+    <!-- Additional Information -->
+    <ul>
+      <li><strong>Tools:</strong> LS-DYNA, CATIA V5</li>
+      <li><strong>Supervisors:</strong> Mohammed Berrada Gouzi, Hamid Essabir</li>
+      <li><strong>Focus:</strong> Crash safety and structural optimization</li>
+    </ul>
+
+  
+    <!-- Photos -->
+    <h3>Photos</h3>
+    <div class="modal-photo-grid">
+      <img src="images/segula1.jpg" alt="Photo 1" onclick="openLightbox(this.src)">
+      <img src="images/segula2.jpg" alt="Photo 2" onclick="openLightbox(this.src)">
+      <img src="images/segula3.jpg" alt="Photo 3" onclick="openLightbox(this.src)">
+      <img src="images/segula4.jpg" alt="Photo 4" onclick="openLightbox(this.src)">
+    </div>
+  </div>
+</div>
+
+<!-- ================= STELLANTIS Modal ================= -->
+<div id="modal3" class="modal">
+  <div class="modal-content">
+    <!-- Close Button -->
+    <span class="close-btn">&times;</span>
+
+    <!-- Modal Heading -->
+    <h2>STELLANTIS – Junior Engineer Intern</h2>
+
+    <!-- Project Images -->
+    <div class="modal-photo-grid">
+      <img src="images/stellantis-vehicle.png" alt="Vehicle Project" onclick="openLightbox(this.src)">
+      <img src="images/stellantis-diagram.png" alt="Vehicle Diagram" onclick="openLightbox(this.src)">
+    </div>
+
+    <!-- Project Description -->
+    <p>
+      Assisted in vehicle design projects, performed simulations, and coordinated
+      improvements in manufacturing processes. Gained hands-on experience in
+      automotive design and production.
+    </p>
+
+    <!-- Additional Information -->
+    <ul>
+      <li><strong>Tools:</strong> CATIA V5, Simulation software</li>
+      <li><strong>Supervisors:</strong> Stellantis Engineering Team</li>
+      <li><strong>Department:</strong> Vehicle Design & Manufacturing</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= YAZAKI Modal ================= -->
+<div id="modal4" class="modal">
+  <div class="modal-content">
+    <!-- Close Button -->
+    <span class="close-btn">&times;</span>
+
+    <!-- Modal Heading -->
+    <h2>YAZAKI – Industrial Product Design & Maintenance Engineer</h2>
+
+    <!-- Project Images -->
+    <div class="modal-photo-grid">
+      <img src="images/yazaki1.jpg" alt="Photo 1" onclick="openLightbox(this.src)">
+      <img src="images/yazaki2.jpg" alt="Photo 2" onclick="openLightbox(this.src)">
+      <img src="images/yazaki3.jpg" alt="Photo 3" onclick="openLightbox(this.src)">
+      <img src="images/yazaki4.jpg" alt="Photo 4" onclick="openLightbox(this.src)">
+    </div>
+
+    <!-- Project Description -->
+    <p>
+      Designed and optimized a sliding system to improve production time. Participated
+      in industrial product design and planned maintenance improvements.
+    </p>
+
+    <!-- Additional Information -->
+    <ul>
+      <li><strong>Tools:</strong> CATIA V5, Process Optimization</li>
+      <li><strong>Focus:</strong> Root Cause Analysis, Maintenance Planning</li>
+      <li><strong>Department:</strong> Industrial Engineering</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= Lightbox Overlay (shared) ================= -->
+<div id="lightbox" onclick="closeLightbox()">
+  <span class="close-lightbox">&times;</span>
+  <img id="lightbox-img" src="" alt="Fullscreen Image">
+</div>
+
+<!-- ================= JavaScript for Lightbox ================= -->
+<script>
+function openLightbox(src) {
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  lightboxImg.src = src;
+  lightbox.style.display = 'flex';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').style.display = 'none';
+}
+</script>
+
+
+
+
+<!-- === JS for Modals === -->
+<script>
+  const seeMoreButtons = document.querySelectorAll(".see-more-btn");
+  const modals = document.querySelectorAll(".modal");
+  const closeButtons = document.querySelectorAll(".close-btn");
+
+  seeMoreButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const modal = document.getElementById(btn.dataset.modal);
+      modal.style.display = "flex";
+    });
+  });
+
+  closeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      btn.closest(".modal").style.display = "none";
+    });
+  });
+
+  window.addEventListener("click", (e) => {
+    modals.forEach((modal) => {
+      if (e.target === modal) modal.style.display = "none";
+    });
+  });
+</script>
+
+<!-------------------------Projects------------------------------------------------>
+<section id="projects-section">
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+
+    <!-- Project 1 -->
+    <article class="project-card">
+      <div class="project-image">
+        <img src="images/cfrp honey von mises.png" alt="EV Battery Protection Box design" loading="lazy">
+      </div>
+      <div class="project-content">
+        <h3>Full engineering project focused on electric vehicle battery safety systems</h3>
+        <p>
+          Designed a sandwich honeycomb structure to protect electric vehicle batteries from side impacts and vibrations, from developing the vehicle structure and selecting the right material to performing crash test analyses to find the optimized solution.
+        </p>
+        <div class="project-tags">
+          <span>Benchmarking</span>
+          <span></span>
+          <span>Structural Design</span>
+          <span>Material Selection</span>
+          <span>Crash test(FEA)</span>
+          <span>EV Safety</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 2 -->
+<article class="project-card">
+      <div class="project-image">
+        <img src="images/ROBOTIQUE02.jpg" alt="FAI aerospace optimization" loading="lazy">
+      </div>
+      <div class="project-content">
+        <h3>Robotics Competition</h3>
+        <p>
+          Designed and programmed a line-following robot powered by an ESP32 camera and Arduino, covering the full process from 3D mechanical design to embedded vision programming, real-time control, and system integration.
+        </p>
+        <div class="project-tags">
+          <span>Arduino</span>
+          <span>ESP 32</span>
+          <span>Robotics</span>
+          <span>Real-time path detection using camera data</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 3 -->
+    
+    <article class="project-card">
+      <div class="project-image">
+        <img src="images/tennis CAE.png" alt="Vehicle waterproofing analysis" loading="lazy">
+      </div>
+      <div class="project-content">
+        <h3>Combining my passions for fluid analysis and tennis</h3>
+        <p>
+          Developed a simulation of a gas-filled tennis ball impacting a racket using the Fluid Cavity Method in Abaqus, analyzing pressure dynamics, deformation, and energy transfer between the two bodies.
+        </p>
+        <div class="project-tags">
+          <span>Fluid Cavity</span>
+          <span>FEA</span>
+          <span>Abaqus</span>
+        </div>
+      </div>
+    </article>
+
+
+    <!-- Project 4 -->
+    <article class="project-card">
+      <div class="project-image double-image">
+    <img src="images/alpha 3D.png" alt="Vehicle design and simulation" loading="lazy">
+    <img src="images/honey camb 3D.png" alt="Honeycomb structure design" loading="lazy">
+  </div>
+      <div class="project-content">
+        <h3>3D Prototyping Two Automotive Structures</h3>
+        <p>
+          Prototyping two automotive structures with a 3D printer, designed to absorb shocks and vibrations, to closely observe their performance and structural behavior.
+        </p>
+        <div class="project-tags">
+          <span>3D printing</span>
+          <span>PLA</span>
+          <span>Honeycamb</span>
+          <span>Battery</span>
+        </div>
+      </div>
+    </article>
+
+<!-- Project 5 -->
+    
+    <article class="project-card">
+      <div class="project-image">
+        <img src="images/stellantis projet.png" alt="Vehicle waterproofing analysis" loading="lazy">
+      </div>
+      <div class="project-content">
+        <h3>Optimization of the AMI Vehicle Production Process</h3>
+        <p>
+         Implemented quality control and inspection methods to ensure process reliability, enhance production efficiency, and improve overall manufacturing productivity.
+        </p>
+        <div class="project-tags">
+          <span>5P</span>
+          <span>Ishikawa</span>
+          <span>Pareto</span>
+          <span>AMDEC</span>
+          <span>Manufacturing</span>
+          <span>Quality</span>
+        </div>
+      </div>
+    </article>
+
+
+  </div>
+</section>
+<script>
+  const cards = document.querySelectorAll('.project-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.2 });
+  cards.forEach(card => observer.observe(card));
+</script>
+
+
+
+<!------------------------------------------------------ BLOG SECTION ----------------------------------------------->
+<section id="blog-section" style="display: none;">
+  <h2>Blog</h2>
+
+  <div class="blog-post">
+    <h3>Post Title 1</h3>
+    <p>Write your content here...</p>
+  </div>
+
+  <div class="blog-post">
+    <h3>Post Title 2</h3>
+    <p>Write your content here...</p>
+  </div>
+</section>
+
+
+<!------------------------------------------------------ CONTACT SECTION -------------------------------------------->
+<section id="contact" class="contact-section">
+  <h2 class="contact-title">Get <span>in Touch.</span></h2>
+
+  <form class="contact-form" name="submit-to-google-sheet">
+    <label for="name">Your Name</label>
+    <input type="text" id="name" name="Name" placeholder="Your Name" required>
+
+    <label for="email">Your Email</label>
+    <input type="email" id="email" name="Email" placeholder="Your Email" required>
+
+    <label for="message">Your Message</label>
+    <textarea id="message" name="Message" rows="6" placeholder="Your Message"></textarea>
+
+    <button type="submit" class="btn-send">Send Message</button>
+  </form>
+
+  <div class="contact-social">
+    <a href="https://www.linkedin.com/in/yassmine-chahafi/"><i class="fa-brands fa-linkedin"></i></a>
+    <a href="https://github.com/"><i class="fa-brands fa-github"></i></a>
+    <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram"></i></a>
+  </div>
+
+  <div class="signature">
+    <h3>YCh</h3>
+  </div>
+</section>
+
+
+
+
+
+
+<!------------------------------------------------------ SCRIPTS ---------------------------------------------------->
+<script>
+  // Tabs logic
+  var tablinks = document.getElementsByClassName("tab-links");
+  var tabcontents = document.getElementsByClassName("tab-contents");
+
+  function opentab(tabname) {
+    for (tablink of tablinks) {
+      tablink.classList.remove("active-link");
+    }
+    for (tabcontent of tabcontents) {
+      tabcontent.classList.remove("active-tab");
+    }
+    event.currentTarget.classList.add("active-link");
+    document.getElementById(tabname).classList.add("active-tab");
+  }
+</script>
+
+<script>
+  // Menu toggle logic
+  var sidemenu = document.getElementById("sidemenu");
+
+  function openmenu() {
+    sidemenu.style.right = "0";
+  }
+  function closemenu() {
+    sidemenu.style.right = "-200px";
+  }
+</script>
+
+<script>
+  // Google Sheets form submission
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbw3cuaD3Wx3ZO5Hhu2y2zGZlvvv9hXbcH17nbghWJwYt-uJv4XdlY2IAy-TTMiu4mc/exec';
+  const form = document.forms['submit-to-google-sheet'];
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+      .then(response => console.log('Success!', response))
+      .catch(error => console.error('Error!', error.message));
+  });
+</script>
+
+</body>
+
+<!------------------------------------------------------ SIDE BARS -------------------------------------------------->
+<div class="sidebars">
+  <!-- Left Sidebar -->
+  <div class="side-left">
+    <ul class="social-links">
+      <li><a href="https://github.com/" target="_blank"><i class="fab fa-github"></i></a></li>
+      <li><a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a></li>
+      <li><a href="https://www.linkedin.com/in/yassmine-chahafi/" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
+    </ul>
+    <div class="vertical-line"></div>
+  </div>
+
+  <!-- Right Sidebar -->
+  <div class="side-right">
+    <a href="mailto:chahafiy@gmail.com" class="email">chahafiy@gmail.com</a>
+    <div class="vertical-line"></div>
+  </div>
+</div>
+
+<!------------------------------------------------------ FOOTER ----------------------------------------------------->  
+
+<!-- ================= Footer ================= -->
+<footer>
+  <p>All rights reserved. © Copyright Yassmine CHAHAFI 2025</p>
+</footer>
+
+</html>
